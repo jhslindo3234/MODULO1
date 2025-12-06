@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sistema Borba </title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Fontes -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Inter:wght@400;700&family=Roboto:wght@400;700&family=Open+Sans:wght@400;700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- favicon (padrão) -->
+  <link id="favicon" rel="icon" type="image/png" href="logo.png">
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <img id="logoSistema" src="logo.png" alt="Logo do Sistema">
+      <div class="title-wrap">
+        <h1 id="titulo">Configurações do Sistema</h1>
+        <small id="subtitulo">Sistema de Contas a Receber</small>
+      </div>
+    </div>
+
+    <div class="user-info">
+      <span id="usuarioLabel">Usuário: João</span>
+      <button class="btn ghost" id="btnCriarUsuario" onclick="criarUsuario()">Criar Usuário</button>
+      <button class="btn danger" id="btnDeletarUsuario" onclick="deletarUsuario()">Deletar Usuário</button>
+      <button class="btn outline" id="btnDark" onclick="toggleDarkMode()">🌙</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <aside class="menu">
+      <ul>
+        <li data-key="clientes" class="active" onclick="mostrarTela('clientes', this)"></li>
+        <li data-key="pagamento" onclick="mostrarTela('pagamento', this)"></li>
+        <li data-key="cobranca" onclick="mostrarTela('cobranca', this)"></li>
+        <li data-key="recebimento" onclick="mostrarTela('recebimento', this)"></li>
+        <li data-key="usuarios" onclick="mostrarTela('usuarios', this)"></li>
+        <li data-key="relatorios" onclick="mostrarTela('relatorios', this)"></li>
+        <li data-key="aparencia" onclick="mostrarTela('aparencia', this)"></li>
+      </ul>
+    </aside>
+
+    <main id="conteudo">
+      <!-- Conteúdo dinâmico será injetado pelo script.js -->
+    </main>
+  </div>
+
+  <footer>
+    <button id="saveBtn" class="btn save" onclick="salvarConfiguracoes()">💾 Salvar Configurações</button>
+    <button id="reportBtn" class="btn outline">📄 Gerar Relatório</button>
+  </footer>
+
+  <div id="toast" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
